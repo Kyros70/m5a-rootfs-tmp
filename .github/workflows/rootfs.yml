@@ -1,0 +1,23 @@
+name: Debian KDE rootfs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rootfs:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          S=""
+          [ "$(id -u)" = 0 ] || S="sudo -E"
+          $S apt-get update
+          $S apt-get install -y mmdebstrap debian-archive-keyring e2fsprogs xz-utils
+          $S ./rootfs.sh
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rootfs-${{ github.run_number }}
+          name: Debian KDE rootfs ${{ github.run_number }}
+          body: Write to the linux partition. User m5a, password 1234.
+          files: rootfs.img.xz
+          fail_on_unmatched_files: true
