@@ -1,0 +1,21 @@
+name: Arch bspwm rootfs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rootfs:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libarchive-tools
+          sudo ./rootfs-arch.sh
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: arch-${{ github.run_number }}
+          name: Arch bspwm ${{ github.run_number }}
+          body: Write to the linux partition. User m5a, password 1234.
+          files: arch-rootfs.img.xz
+          fail_on_unmatched_files: true
