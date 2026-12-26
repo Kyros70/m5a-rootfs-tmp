@@ -134,7 +134,8 @@ run chown -R m5a:m5a /home/m5a
 yes | run pacman -Scc
 rm root/etc/resolv.conf
 ln -s ../run/systemd/resolve/stub-resolv.conf root/etc/resolv.conf
-umount -R root/dev root/proc root/sys root
+run gpgconf --homedir /etc/pacman.d/gnupg --kill all || true
+umount -R -l root/dev root/proc root/sys root
 truncate -s 9G rootfs.img
 mkfs.ext4 -q -L linux -d root rootfs.img
 xz -T0 -3 -c rootfs.img > labwc-rootfs.img.xz
