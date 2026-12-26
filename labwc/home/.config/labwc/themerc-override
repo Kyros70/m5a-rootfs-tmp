@@ -1,0 +1,15 @@
+border.width: 1
+padding.height: 7
+window.titlebar.padding.height: 7
+window.label.text.justify: center
+window.button.width: 30
+window.active.border.color: #22232e
+window.inactive.border.color: #22232e
+window.active.title.bg.color: #22232e
+window.inactive.title.bg.color: #22232e
+window.active.label.text.color: #ffffff
+window.inactive.label.text.color: #8a8fa3
+menu.items.bg.color: #22232e
+menu.items.text.color: #e6e6f0
+menu.items.active.bg.color: #3a3c4e
+menu.items.active.text.color: #ffffff

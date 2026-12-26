@@ -1,0 +1,128 @@
+[
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "modules-left": [
+      "custom/logo",
+      "wlr/taskbar#title"
+    ],
+    "modules-right": [
+      "network",
+      "pulseaudio",
+      "custom/bluetooth",
+      "pulseaudio#mic",
+      "battery",
+      "clock"
+    ],
+    "custom/logo": {
+      "format": "\uf303",
+      "on-click": "m5a-menu",
+      "tooltip": false
+    },
+    "wlr/taskbar#title": {
+      "format": "{app_id}",
+      "on-click": "activate"
+    },
+    "network": {
+      "format-wifi": "\uf1eb",
+      "format-ethernet": "\uf0e8",
+      "format-disconnected": "\uf127",
+      "on-click": "alacritty -e nmtui",
+      "tooltip": false
+    },
+    "pulseaudio": {
+      "format": "\uf028",
+      "format-muted": "\uf026",
+      "on-click": "pavucontrol",
+      "tooltip": false
+    },
+    "pulseaudio#mic": {
+      "format": "{format_source}",
+      "format-source": "\uf130",
+      "format-source-muted": "\uf131",
+      "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+      "tooltip": false
+    },
+    "battery": {
+      "format": "\uf240 {capacity}%",
+      "format-charging": "\uf0e7 {capacity}%"
+    },
+    "clock": {
+      "format": "{:%a, %b %d %Y  %I:%M %p}",
+      "tooltip": false
+    },
+    "custom/bluetooth": {
+      "format": "\uf294",
+      "on-click": "alacritty -e bluetoothctl",
+      "tooltip": false
+    }
+  },
+  {
+    "layer": "top",
+    "position": "bottom",
+    "name": "dock",
+    "height": 56,
+    "margin-bottom": 6,
+    "width": 500,
+    "modules-center": [
+      "image#start",
+      "image#files",
+      "image#web",
+      "image#term",
+      "image#edit",
+      "image#video",
+      "image#kbd",
+      "wlr/taskbar"
+    ],
+    "wlr/taskbar": {
+      "format": "{icon}",
+      "icon-theme": "Papirus-Dark",
+      "icon-size": 34,
+      "on-click": "activate",
+      "on-click-middle": "close"
+    },
+    "image#start": {
+      "path": "/usr/share/icons/Papirus/64x64/apps/distributor-logo-archlinux.svg",
+      "size": 40,
+      "on-click": "m5a-menu",
+      "tooltip": false
+    },
+    "image#files": {
+      "path": "/usr/share/icons/Papirus/64x64/apps/system-file-manager.svg",
+      "size": 40,
+      "on-click": "dolphin",
+      "tooltip": false
+    },
+    "image#web": {
+      "path": "/usr/share/icons/Papirus/64x64/apps/firefox.svg",
+      "size": 40,
+      "on-click": "firefox",
+      "tooltip": false
+    },
+    "image#term": {
+      "path": "/usr/share/icons/Papirus/64x64/apps/utilities-terminal.svg",
+      "size": 40,
+      "on-click": "alacritty",
+      "tooltip": false
+    },
+    "image#edit": {
+      "path": "/usr/share/icons/Papirus/64x64/apps/accessories-text-editor.svg",
+      "size": 40,
+      "on-click": "mousepad",
+      "tooltip": false
+    },
+    "image#video": {
+      "path": "/usr/share/icons/Papirus/64x64/apps/mpv.svg",
+      "size": 40,
+      "on-click": "mpv --player-operation-mode=pseudo-gui",
+      "tooltip": false
+    },
+    "image#kbd": {
+      "path": "/usr/share/icons/Papirus/64x64/devices/input-keyboard.svg",
+      "size": 40,
+      "on-click": "pkill -RTMIN -f wvkbd-mobile",
+      "tooltip": false
+    }
+  }
+]

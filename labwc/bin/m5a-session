@@ -1,0 +1,7 @@
+#!/bin/sh
+export XDG_CURRENT_DESKTOP=labwc:wlroots XDG_SESSION_TYPE=wayland XKB_DEFAULT_LAYOUT=us QT_QPA_PLATFORMTHEME=gtk3 MOZ_ENABLE_WAYLAND=1
+start=$(date +%s)
+labwc >~/labwc.log 2>&1
+if [ $(($(date +%s) - start)) -lt 15 ]; then
+	WLR_RENDERER=pixman LIBGL_ALWAYS_SOFTWARE=1 labwc >>~/labwc.log 2>&1
+fi

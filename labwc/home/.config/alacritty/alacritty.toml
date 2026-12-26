@@ -1,0 +1,17 @@
+[window]
+padding = { x = 6, y = 6 }
+[font]
+size = 10
+normal = { family = "JetBrainsMono Nerd Font" }
+[colors.primary]
+background = "#22232e"
+foreground = "#c8ccd4"
+[colors.normal]
+black = "#1e1e1e"
+red = "#e06c75"
+green = "#7fd18c"
+yellow = "#e5c07b"
+blue = "#61afef"
+magenta = "#c678dd"
+cyan = "#56b6d6"
+white = "#abb2bf"

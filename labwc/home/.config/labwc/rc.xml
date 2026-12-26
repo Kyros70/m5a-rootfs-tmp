@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <theme><name>M5A</name><cornerRadius>8</cornerRadius><font name="Inter" size="11"/></theme>
+  <touch mapToOutput="DSI-1" mouseEmulation="yes"/>
+  <keyboard>
+    <default/>
+    <keybind key="W-Return"><action name="Execute" command="alacritty"/></keybind>
+    <keybind key="W-d"><action name="Execute" command="fuzzel"/></keybind>
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"/></keybind>
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"/></keybind>
+  </keyboard>
+  <mouse><default/></mouse>
+</labwc_config>

@@ -1,0 +1,9 @@
+o=$(wlr-randr | awk 'NR==1{print $1}')
+wlr-randr --output "$o" --transform "$(cat ~/.config/m5a-transform 2>/dev/null || echo 90)" --scale 1.25
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP >/dev/null 2>&1
+swaybg -i /usr/share/backgrounds/m5a.png -m fill >/dev/null 2>&1 &
+waybar >~/waybar.log 2>&1 &
+mako >/dev/null 2>&1 &
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 &
+wvkbd-mobile-intl --hidden -L 220 >/dev/null 2>&1 &
+alacritty -e zsh -ic 'fastfetch; exec zsh' >/dev/null 2>&1 &
