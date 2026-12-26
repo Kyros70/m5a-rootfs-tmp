@@ -22,7 +22,7 @@ run pacman -Syu --noconfirm --needed sudo mesa networkmanager bluez bluez-utils 
 	nmap tcpdump openssh tmux python jq cmatrix htop btop git neovim fastfetch \
 	labwc waybar swaybg mako fuzzel alacritty foot zsh wlr-randr polkit-gnome brightnessctl playerctl wireplumber pipewire pipewire-pulse pavucontrol \
 	grim slurp wl-clipboard libnotify xorg-xwayland xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
-	ttf-jetbrains-mono-nerd noto-fonts inter-font adw-gtk-theme papirus-icon-theme librsvg \
+	ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-dejavu ttf-liberation otf-font-awesome inter-font adw-gtk-theme papirus-icon-theme librsvg \
 	gcc make pkgconf scdoc wayland wayland-protocols cairo pango libxkbcommon
 
 run git clone --depth 1 https://github.com/jjsullivan5196/wvkbd /tmp/wvkbd
