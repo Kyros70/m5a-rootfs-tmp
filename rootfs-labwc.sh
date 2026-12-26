@@ -22,7 +22,7 @@ run pacman -Syu --noconfirm --needed sudo mesa networkmanager firefox mpv imv za
 	clang lld make pkgconf wayland wayland-protocols wlr-protocols cairo pango libxkbcommon pam libpng libjpeg-turbo glib2 \
 	sway swaylock waybar foot fish fuzzel polkit-gnome wlsunset brightnessctl playerctl wireplumber pipewire pipewire-pulse \
 	grim slurp satty wl-clipboard yazi btop libnotify xorg-xwayland xdg-desktop-portal xdg-desktop-portal-wlr \
-	xdg-desktop-portal-gtk ttf-jetbrains-mono-nerd noto-fonts adw-gtk-theme breeze-icons fastfetch cava pavucontrol zoxide eza neovim dolphin labwc wlr-randr
+	xdg-desktop-portal-gtk ttf-jetbrains-mono-nerd noto-fonts adw-gtk-theme breeze-icons fastfetch cava pavucontrol zoxide eza neovim dolphin labwc wlr-randr librsvg
 
 run git clone --depth 1 https://github.com/jjsullivan5196/wvkbd /tmp/wvkbd
 run make -C /tmp/wvkbd PREFIX=/usr all install
@@ -53,7 +53,7 @@ X
 cat > $h/.config/labwc/autostart <<'X'
 wlr-randr --output DSI-1 --transform 90 --scale 1.25
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
-berrybg -i ~/Pictures/Wallpapers/sway-dark-fog.jpg -m fill >/dev/null 2>&1 &
+berrybg -i ~/Pictures/Wallpapers/m5a.png -m fill >/dev/null 2>&1 &
 waybar >/dev/null 2>&1 &
 berrynoti >/dev/null 2>&1 &
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 &
@@ -86,20 +86,50 @@ menu.items.text.color: #e3e9df
 menu.items.active.bg.color: #2a3228
 menu.items.active.text.color: #9cc79a
 X
-python3 - $h/.config/waybar/config.jsonc <<'X'
-import json,sys
-p=sys.argv[1]
-c=json.load(open(p))
-c['height']=40
-c['modules-left']=['custom/apps','custom/term','custom/files','custom/web','custom/kbd','wlr/taskbar']
-c['modules-right']=[m for m in c['modules-right'] if m!='temperature']+['custom/power']
-c['wlr/taskbar']={'format':'{icon}','icon-size':24,'on-click':'activate','on-click-right':'close'}
-for n,label,cmd in [('apps','APPS','fuzzel'),('term','TERM','foot'),('files','FILES','dolphin'),('web','WEB','firefox'),('kbd','KBD','pkill -SIGRTMIN -f wvkbd'),
-	('power','OFF',"c=$(printf 'cancel\\nreboot\\npoweroff' | fuzzel --dmenu); [ \"$c\" = cancel ] || systemctl $c")]:
-	c['custom/'+n]={'format':' %s '%label,'on-click':cmd,'tooltip':False}
-json.dump(c,open(p,'w'),indent=2,ensure_ascii=False)
+python3 - $h <<'X'
+import json,sys,random,os
+h=sys.argv[1]
+def btn(icon,cmd): return {'format':icon,'on-click':cmd,'tooltip':False}
+top={'layer':'top','position':'top','height':32,
+ 'modules-left':['custom/logo','wlr/taskbar#title'],
+ 'modules-right':['network','pulseaudio','battery','clock','custom/power'],
+ 'custom/logo':btn('\uf303','fuzzel'),
+ 'wlr/taskbar#title':{'format':'{title:.30}','active-first':True,'on-click':'activate'},
+ 'network':{'format-wifi':'\uf1eb','format-ethernet':'\uf0e8','format-disconnected':'\uf1eb off'},
+ 'pulseaudio':{'format':'\uf028 {volume}%','on-click':'pavucontrol'},
+ 'battery':{'format':'\uf240 {capacity}%'},
+ 'clock':{'format':'{:%a, %b %d  %H:%M}'},
+ 'custom/power':btn('\uf011',"c=$(printf 'cancel\\nreboot\\npoweroff' | fuzzel --dmenu); [ \"$c\" = cancel ] || systemctl $c")}
+apps=[('apps','\uf00a','fuzzel'),('term','\uf120','foot'),('files','\uf07b','dolphin'),('web','\uf269','firefox'),('kbd','\uf11c','pkill -SIGRTMIN -f wvkbd')]
+dock={'layer':'top','position':'bottom','name':'dock','height':54,'margin-bottom':6,'width':520,
+ 'modules-center':['custom/'+a[0] for a in apps]+['wlr/taskbar'],
+ 'wlr/taskbar':{'format':'{icon}','icon-size':30,'on-click':'activate','on-click-right':'close'}}
+for n,i,c in apps: dock['custom/'+n]=btn(i,c)
+json.dump([top,dock],open(h+'/.config/waybar/config.jsonc','w'),indent=2)
+open(h+'/.config/waybar/style.css','w').write("""* { font-family: "JetBrainsMono Nerd Font", "Noto Sans"; font-size: 14px; border: none; min-height: 0; color: #e6e6f0; }
+window#waybar { background: rgba(20,14,60,0.55); }
+window#waybar.dock { background: rgba(28,24,56,0.72); border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); }
+#custom-logo, #custom-power, #network, #pulseaudio, #battery, #clock { padding: 0 10px; }
+#title button { background: transparent; }
+.dock .module button, .dock label.module { font-size: 24px; padding: 0 14px; border-radius: 12px; background: transparent; }
+.dock #taskbar button.active { background: rgba(255,255,255,0.14); }
+""")
+random.seed(5)
+W,H=1612,720
+cols=['#3a16b8','#321298','#4a1680','#391070','#2a0a58','#1d0742','#12042c']
+svg='<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d"><rect width="100%%" height="100%%" fill="#2a10c0"/>'%(W,H)
+for i,c in enumerate(cols):
+    y=80+i*90; d='M0 %d'%y; x=0; cy=y
+    while x<W:
+        nx=x+400; ny=y+i*10+random.randint(-70,110)
+        d+=' C %d %d %d %d %d %d'%(x+150,cy,nx-150,ny,nx,ny); x=nx; cy=ny
+    svg+='<path d="%s L %d %d L 0 %d Z" fill="%s"/>'%(d,x,H,H,c)
+open('wall.svg','w').write(svg+'</svg>')
+os.makedirs(h+'/Pictures/Wallpapers',exist_ok=True)
 X
-echo '#taskbar button { padding: 0 8px; } #taskbar button.active { border-bottom: 2px solid #9cc79a; }' >> $h/.config/waybar/style.css
+cp wall.svg root/tmp/
+run rsvg-convert -o /home/m5a/Pictures/Wallpapers/m5a.png /tmp/wall.svg
+grep -rlE '141813|9cc79a|2a3228' $h/.config/foot $h/.config/fuzzel $h/.config/labwc | xargs sed -i 's/141813/22232e/g; s/9cc79a/8ab4f8/g; s/2a3228/3a3c4e/g'
 run chown -R m5a:m5a /home/m5a
 yes | run pacman -Scc
 rm root/etc/resolv.conf
