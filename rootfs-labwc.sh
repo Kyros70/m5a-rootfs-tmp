@@ -61,5 +61,8 @@ ln -s ../run/systemd/resolve/stub-resolv.conf root/etc/resolv.conf
 run gpgconf --homedir /etc/pacman.d/gnupg --kill all || true
 umount -R -l root/dev root/proc root/sys root
 truncate -s 8G rootfs.img
-mkfs.ext4 -q -L linux -d root rootfs.img
+mkdir clean
+mount --bind root clean
+mkfs.ext4 -q -L linux -d clean rootfs.img
+umount clean
 xz -T0 -6 -c rootfs.img > labwc-rootfs.img.xz
