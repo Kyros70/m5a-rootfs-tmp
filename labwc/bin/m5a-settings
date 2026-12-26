@@ -1,0 +1,12 @@
+#!/bin/sh
+c=$(printf 'Wi-Fi\nBluetooth\nSound\nDisplay\nAppearance\nDisks\nSystem monitor\nRotate screen\nBrightness up\nBrightness down\n' | fuzzel --dmenu --prompt 'Settings ')
+case $c in
+Wi-Fi) exec nm-connection-editor ;;
+Bluetooth) exec blueman-manager ;;
+Sound) exec pavucontrol ;;
+Display) exec wdisplays ;;
+Appearance) exec nwg-look ;;
+Disks) exec gnome-disks ;;
+'System monitor') exec gnome-system-monitor ;;
+'Rotate screen'|'Brightness up'|'Brightness down') exec m5a-menu "$c" ;;
+esac

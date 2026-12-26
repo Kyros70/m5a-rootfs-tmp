@@ -18,7 +18,7 @@ run pacman-key --init
 run pacman-key --populate archlinuxarm
 run pacman -Rns --noconfirm linux-aarch64
 run sh -c 'pacman -Qq | grep ^linux-firmware | xargs -r pacman -Rdd --noconfirm'
-run pacman -Syu --noconfirm --needed sudo mesa networkmanager bluez bluez-utils firefox mpv imv zathura zathura-pdf-mupdf ark mousepad gparted dolphin \
+run pacman -Syu --noconfirm --needed sudo mesa networkmanager bluez bluez-utils firefox mpv imv zathura zathura-pdf-mupdf ark mousepad gparted dolphin network-manager-applet blueman wdisplays nwg-look gnome-system-monitor gnome-calculator gnome-disk-utility \
 	nmap tcpdump openssh tmux python jq cmatrix htop btop git neovim fastfetch \
 	labwc waybar swaybg mako fuzzel alacritty foot zsh wlr-randr polkit-gnome brightnessctl playerctl wireplumber pipewire pipewire-pulse pavucontrol \
 	grim slurp wl-clipboard libnotify xorg-xwayland xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
@@ -51,7 +51,7 @@ cp labwc/theme/*.svg root/usr/share/themes/M5A/openbox-3/
 python3 labwc/wall.py > root/tmp/wall.svg
 run rsvg-convert -o /usr/share/backgrounds/m5a.png /tmp/wall.svg
 rm root/tmp/wall.svg
-for f in /usr/share/icons/Papirus/64x64/apps/{distributor-logo-archlinux,system-file-manager,firefox,utilities-terminal,accessories-text-editor,mpv}.svg /usr/share/icons/Papirus/64x64/devices/input-keyboard.svg; do
+for f in /usr/share/icons/Papirus/64x64/apps/{distributor-logo-archlinux,system-file-manager,firefox,utilities-terminal,accessories-text-editor,mpv,preferences-system}.svg /usr/share/icons/Papirus/64x64/devices/input-keyboard.svg; do
 	[ -e root$f ] || echo "missing icon $f"
 done
 run chown -R m5a:m5a /home/m5a

@@ -64,7 +64,7 @@
     "name": "dock",
     "height": 56,
     "margin-bottom": 6,
-    "width": 500,
+    "width": 560,
     "modules-center": [
       "image#start",
       "image#files",
@@ -72,6 +72,7 @@
       "image#term",
       "image#edit",
       "image#video",
+      "image#settings",
       "image#kbd",
       "wlr/taskbar"
     ],
@@ -122,6 +123,12 @@
       "path": "/usr/share/icons/Papirus/64x64/devices/input-keyboard.svg",
       "size": 40,
       "on-click": "pkill -RTMIN -f wvkbd-mobile",
+      "tooltip": false
+    },
+    "image#settings": {
+      "path": "/usr/share/icons/Papirus/64x64/apps/preferences-system.svg",
+      "size": 40,
+      "on-click": "m5a-settings",
       "tooltip": false
     }
   }
