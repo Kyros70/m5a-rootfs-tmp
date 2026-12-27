@@ -22,6 +22,7 @@ run pacman -Syu --noconfirm --needed sudo mesa networkmanager bluez bluez-utils 
 	plasma-desktop plasma-workspace kwin sddm systemsettings konsole dolphin kscreen powerdevil plasma-nm plasma-pa bluedevil breeze breeze-gtk kde-gtk-config \
 	plasma-systemmonitor ksystemstats maliit-keyboard fish fastfetch cava python-websockets qt6-websockets qt6-5compat qt6-multimedia qt6-tools playerctl \
 	inter-font noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-dejavu ttf-nerd-fonts-symbols gtk-update-icon-cache \
+	gnome-disk-utility filelight flatpak kcalc kwrite kmenuedit qbittorrent easyeffects filezilla gimp virt-manager lutris \
 	base-devel git cmake extra-cmake-modules
 
 mkdir -p root/build
@@ -43,6 +44,11 @@ run bash -c 'cd /build/icons && ./install.sh -d /usr/share/icons -t green'
 mkdir -p root/usr/share/plasma/desktoptheme root/etc/sddm.conf.d
 cp -r root/build/sumac/plasma-styles/sumac-night-plasma root/usr/share/plasma/desktoptheme/
 run python3 /build/setup.py
+curl -fL -o zen.tar.xz https://github.com/zen-browser/desktop/releases/latest/download/zen.linux-aarch64.tar.xz
+bsdtar -xf zen.tar.xz -C root/opt
+rm zen.tar.xz
+ln -s /opt/zen/zen root/usr/bin/zen-browser
+printf '[Desktop Entry]\nType=Application\nName=Zen Browser\nExec=zen-browser %%u\nIcon=zen-browser\nCategories=Network;WebBrowser;\nMimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;\n' > root/usr/share/applications/zen.desktop
 printf '[Autologin]\nUser=m5a\nSession=plasma\n' > root/etc/sddm.conf.d/autologin.conf
 rm -rf root/build
 run pacman -Rns --noconfirm cmake extra-cmake-modules || true

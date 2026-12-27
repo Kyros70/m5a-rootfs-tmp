@@ -53,6 +53,12 @@ function bar(align, list){
 bar("left", ["%(andromeda)s", "%(ginti)s", "%(kurve)s", "%(plasmusic)s"]);
 bar("center", ["org.kde.plasma.icontasks", "%(sep)s", "org.kde.plasma.notifications"]);
 bar("right", ["%(kurve)s", "org.kde.plasma.systemtray", "org.kde.plasma.userswitcher"]);
+panels().forEach(function(p){p.widgets().forEach(function(w){
+  if (w.type == "org.kde.plasma.icontasks") {
+    w.currentConfigGroup = ["General"];
+    w.writeConfig("launchers", ["applications:org.kde.dolphin.desktop","applications:systemsettings.desktop","applications:zen.desktop","applications:org.kde.konsole.desktop","applications:net.lutris.Lutris.desktop"]);
+  }
+})});
 var d = desktops()[0]; var g = screenGeometry(0);
 var c = d.addWidget("org.kde.plasma.digitalclock", g.width - 340, 20, 320, 100);
 c.currentConfigGroup = ["Appearance"];
