@@ -46,7 +46,7 @@ except Exception as e:
 js='''
 panels().forEach(function(p){p.remove()});
 function bar(align, list){
-  var p = new Panel; p.location = "bottom"; p.height = 46; p.floating = true;
+  var p = new Panel; p.location = "bottom"; p.height = 48; p.opacity = "adaptive"; p.floating = true;
   p.lengthMode = "fit"; p.alignment = align; p.hiding = "dodgewindows";
   list.forEach(function(i){p.addWidget(i)});
 }
