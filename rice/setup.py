@@ -24,7 +24,7 @@ def store(name,key):
     sp.run(['bsdtar','-xf','/build/f','-C','/build/'+name],check=True)
     return install('/build/'+name)
 
-ids={n:install('/build/'+n) for n in ('kurve','plasmusic','andromeda')}
+ids={n:install('/build/'+n) for n in ('kurve','plasmusic')}
 ids['ginti']=store('ginti','2146553')
 ids['sep']=store('sep','Latte+Separator')
 
@@ -50,9 +50,9 @@ function bar(align, list){
   p.lengthMode = "fit"; p.alignment = align; p.hiding = "dodgewindows";
   list.forEach(function(i){p.addWidget(i)});
 }
-bar("left", ["%(andromeda)s", "%(ginti)s", "%(kurve)s", "%(plasmusic)s"]);
+bar("left", ["org.kde.plasma.kickoff", "%(ginti)s", "%(plasmusic)s"]);
 bar("center", ["org.kde.plasma.icontasks", "%(sep)s", "org.kde.plasma.notifications"]);
-bar("right", ["%(kurve)s", "org.kde.plasma.systemtray", "org.kde.plasma.userswitcher"]);
+bar("right", ["org.kde.plasma.systemtray", "org.kde.plasma.userswitcher"]);
 panels().forEach(function(p){p.widgets().forEach(function(w){
   if (w.type == "org.kde.plasma.icontasks") {
     w.currentConfigGroup = ["General"];
@@ -60,6 +60,11 @@ panels().forEach(function(p){p.widgets().forEach(function(w){
   }
 })});
 var d = desktops()[0]; var g = screenGeometry(0);
+[[0, 2], [g.width - Math.round(g.width*0.14), 3]].forEach(function(e){
+  var k = d.addWidget("%(kurve)s", e[0], Math.round(g.height*0.27), Math.round(g.width*0.14), Math.round(g.height*0.56));
+  k.currentConfigGroup = ["General"];
+  k.writeConfig("orientation", e[1]); k.writeConfig("desktopWidgetBg", 0);
+});
 var c = d.addWidget("org.kde.plasma.digitalclock", g.width - 340, 20, 320, 100);
 c.currentConfigGroup = ["Appearance"];
 c.writeConfig("showDate", false); c.writeConfig("autoFontAndSize", false);

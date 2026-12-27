@@ -36,7 +36,7 @@ build paulmcauley/klassy klassy
 build Bali10050/Darkly darkly
 build matinlotfali/KDE-Rounded-Corners corners
 build xarblu/kwin-effects-better-blur-dx blur
-for r in yeyushengfan258/Reversal-icon-theme:icons doncsugar/sumac-theme:sumac luisbocanegra/plasma-audio-visualizer:kurve ccatterina/plasmusic-toolbar:plasmusic EliverLara/AndromedaLauncher:andromeda; do
+for r in yeyushengfan258/Reversal-icon-theme:icons doncsugar/sumac-theme:sumac luisbocanegra/plasma-audio-visualizer:kurve ccatterina/plasmusic-toolbar:plasmusic; do
 	run git clone --depth 1 "https://github.com/${r%:*}" "/build/${r#*:}"
 done
 run bash -c 'cd /build/icons && ./install.sh -d /usr/share/icons -t green'
