@@ -36,12 +36,13 @@ build paulmcauley/klassy klassy
 build Bali10050/Darkly darkly
 build matinlotfali/KDE-Rounded-Corners corners
 build xarblu/kwin-effects-better-blur-dx blur
-for r in yeyushengfan258/Reversal-icon-theme:icons doncsugar/sumac-theme:sumac luisbocanegra/plasma-audio-visualizer:kurve ccatterina/plasmusic-toolbar:plasmusic; do
+for r in yeyushengfan258/Reversal-icon-theme:icons luisbocanegra/plasma-audio-visualizer:kurve ccatterina/plasmusic-toolbar:plasmusic; do
 	run git clone --depth 1 "https://github.com/${r%:*}" "/build/${r#*:}"
 done
+run git clone --depth 1 -b plasma6 https://github.com/doncsugar/sumac-theme /build/sumac
 run bash -c 'cd /build/icons && ./install.sh -d /usr/share/icons -t green'
 mkdir -p root/usr/share/plasma/desktoptheme root/etc/sddm.conf.d
-cp -r root/build/sumac/plasma-styles/sumac-night-plasma root/usr/share/plasma/desktoptheme/
+cp -r root/build/sumac/plasma-styles/sumac-night-molten-glass-plasma root/usr/share/plasma/desktoptheme/
 run python3 /build/setup.py
 printf '[Autologin]\nUser=m5a\nSession=plasma\n' > root/etc/sddm.conf.d/autologin.conf
 rm -rf root/build
