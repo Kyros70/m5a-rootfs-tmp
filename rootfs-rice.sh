@@ -23,7 +23,7 @@ run pacman -Syu --noconfirm --needed sudo mesa networkmanager bluez bluez-utils 
 	plasma-systemmonitor ksystemstats plasma-keyboard fish fastfetch cava python-websockets qt6-websockets qt6-5compat qt6-multimedia qt6-tools playerctl \
 	inter-font noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-dejavu ttf-nerd-fonts-symbols gtk-update-icon-cache \
 	spectacle ark 7zip pipewire-alsa alsa-ucm-conf \
-	base-devel git cmake extra-cmake-modules
+	base-devel git cmake extra-cmake-modules vulkan-headers
 
 mkdir -p root/build
 cp rice/setup.py root/build/
