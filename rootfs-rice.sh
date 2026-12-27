@@ -22,6 +22,7 @@ run pacman -Syu --noconfirm --needed sudo mesa networkmanager bluez bluez-utils 
 	plasma-desktop plasma-workspace kwin sddm systemsettings konsole dolphin kscreen powerdevil plasma-nm plasma-pa bluedevil breeze breeze-gtk kde-gtk-config \
 	plasma-systemmonitor ksystemstats maliit-keyboard fish fastfetch cava python-websockets qt6-websockets qt6-5compat qt6-multimedia qt6-tools playerctl \
 	inter-font noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-dejavu ttf-nerd-fonts-symbols gtk-update-icon-cache \
+	firefox spectacle ark 7zip pipewire-alsa alsa-ucm-conf \
 	base-devel git cmake extra-cmake-modules
 
 mkdir -p root/build
