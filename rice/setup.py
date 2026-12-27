@@ -83,7 +83,7 @@ def conf(name,text):
     open(p,'w').write(text)
 
 conf('kdeglobals','[General]\nfont=Inter,10\nmenuFont=Inter,10\ntoolBarFont=Inter,10\n[Icons]\nTheme=Reversal-green-dark\n[KDE]\nwidgetStyle=Darkly\n')
-conf('kwinrc','[org.kde.kdecoration2]\nlibrary=org.kde.klassy\ntheme=Klassy\n[Wayland]\nInputMethod=/usr/share/applications/com.github.maliit.keyboard.desktop\n[Plugins]\nblurEnabled=false\ncontrastEnabled=true\nbetter_blur_dxEnabled=true\nkwin4_effect_shapecornersEnabled=true\n')
+conf('kwinrc','[org.kde.kdecoration2]\nlibrary=org.kde.klassy\ntheme=Klassy\n[Wayland]\nInputMethod=/usr/share/applications/org.kde.plasma.keyboard.desktop\n[Plugins]\nblurEnabled=false\ncontrastEnabled=true\nbetter_blur_dxEnabled=true\nkwin4_effect_shapecornersEnabled=true\n')
 conf('klassy/klassyrc','[TitleBarOpacity]\nTitleBarOpacityActive=70\nTitleBarOpacityInactive=70\nOverrideTitleBarOpacityActive=true\nOverrideTitleBarOpacityInactive=true\n')
 conf('darklyrc','[Style]\nMenuOpacity=70\nDolphinSidebarOpacity=70\nDolphinViewOpacity=70\nMenuBarOpacity=70\nToolBarOpacity=70\nTabBarOpacity=100\n')
 conf('plasmarc','[Theme]\nname=sumac-night-molten-glass-plasma\n')
