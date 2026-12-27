@@ -56,7 +56,7 @@ bar("right", ["%(kurve)s", "org.kde.plasma.systemtray", "org.kde.plasma.userswit
 panels().forEach(function(p){p.widgets().forEach(function(w){
   if (w.type == "org.kde.plasma.icontasks") {
     w.currentConfigGroup = ["General"];
-    w.writeConfig("launchers", ["applications:org.kde.dolphin.desktop","applications:systemsettings.desktop","applications:zen.desktop","applications:org.kde.konsole.desktop","applications:net.lutris.Lutris.desktop"]);
+    w.writeConfig("launchers", ["applications:org.kde.dolphin.desktop","applications:systemsettings.desktop","applications:org.kde.konsole.desktop"]);
   }
 })});
 var d = desktops()[0]; var g = screenGeometry(0);
