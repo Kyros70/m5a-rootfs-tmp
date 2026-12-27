@@ -1,0 +1,23 @@
+name: Arch KDE rice rootfs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rootfs:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libarchive-tools
+          sudo ./rootfs-rice.sh
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rice-${{ github.run_number }}
+          name: Arch KDE rice ${{ github.run_number }}
+          body: Write to the linux partition. User m5a, password 1234.
+          files: rice-rootfs.img.xz
+          fail_on_unmatched_files: true
