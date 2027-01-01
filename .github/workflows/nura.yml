@@ -9,8 +9,8 @@ jobs:
     steps:
       - name: Get pmbootstrap and pmaports
         run: |
-          git clone -q --depth 1 https://gitlab.postmarketos.org/postMarketOS/pmbootstrap.git /tmp/pmb
-          git clone -q --depth 1 https://gitlab.postmarketos.org/postMarketOS/pmaports.git /tmp/pmaports
+          git clone -q --depth 1 https://gitlab.nura.eco/nura/pmbootstrap.git /tmp/pmb
+          git clone -q --depth 1 https://gitlab.nura.eco/nura/pmaports.git /tmp/pmaports
           sudo apt-get update
           sudo apt-get install -y kpartx
           pip install --break-system-packages -q /tmp/pmb
