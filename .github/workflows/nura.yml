@@ -1,4 +1,4 @@
-name: Nura Plasma Mobile rootfs
+name: Nura Phosh rootfs
 on:
   workflow_dispatch:
 permissions:
@@ -20,14 +20,13 @@ jobs:
           [pmbootstrap]
           device = qemu-aarch64
           kernel = lts
-          ui = plasma-mobile
+          ui = phosh
           service_manager = systemd
           user = m5a
           hostname = m5a
           timezone = Europe/Amsterdam
           locale = en_US.UTF-8
           ssh_keys = false
-          extra_packages = discover,discover-backend-apk,discover-backend-flatpak,flatpak
           work = /tmp/pmbwork
           EOF
           mkdir -p /tmp/pmbwork
@@ -49,7 +48,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: nura-${{ github.run_number }}
-          name: Nura Plasma Mobile ${{ github.run_number }}
+          name: Nura Phosh ${{ github.run_number }}
           body: Write to the linux partition. User m5a, password 1234.
           files: nura-rootfs.img.xz
           fail_on_unmatched_files: true
