@@ -1,0 +1,55 @@
+name: Nura Plasma Mobile rootfs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rootfs:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Get pmbootstrap and pmaports
+        run: |
+          git clone -q --depth 1 https://gitlab.postmarketos.org/postMarketOS/pmbootstrap.git /tmp/pmb
+          git clone -q --depth 1 https://gitlab.postmarketos.org/postMarketOS/pmaports.git /tmp/pmaports
+          sudo apt-get update
+          sudo apt-get install -y kpartx
+          pip install --break-system-packages -q /tmp/pmb
+      - name: Build the root filesystem
+        run: |
+          cat > /tmp/pmb.cfg <<'EOF'
+          [pmbootstrap]
+          device = qemu-aarch64
+          kernel = lts
+          ui = plasma-mobile
+          service_manager = systemd
+          user = m5a
+          hostname = m5a
+          timezone = Europe/Amsterdam
+          locale = en_US.UTF-8
+          ssh_keys = false
+          extra_packages = discover,discover-backend-apk,discover-backend-flatpak,flatpak
+          work = /tmp/pmbwork
+          EOF
+          mkdir -p /tmp/pmbwork
+          python3 -c "import pmb.config; open('/tmp/pmbwork/version', 'w').write(f'{pmb.config.work_version}\n')"
+          pmbootstrap -c /tmp/pmb.cfg --aports /tmp/pmaports -y --details-to-stdout install --no-image --password 1234
+          pmbootstrap -c /tmp/pmb.cfg --aports /tmp/pmaports shutdown
+      - name: Make the image
+        run: |
+          R=/tmp/pmbwork/chroot_rootfs_qemu-aarch64
+          echo 'PARTLABEL=linux / ext4 defaults,noatime,x-systemd.growfs 0 1' | sudo tee $R/etc/fstab
+          if [ ! -L $R/lib ]; then
+            sudo mkdir -p $R/usr/lib/modules
+            sudo rm -rf $R/lib/modules
+            sudo ln -s /usr/lib/modules $R/lib/modules
+          fi
+          truncate -s 8G rootfs.img
+          sudo mkfs.ext4 -q -L linux -d $R rootfs.img
+          xz -T0 -6 -c rootfs.img > nura-rootfs.img.xz
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nura-${{ github.run_number }}
+          name: Nura Plasma Mobile ${{ github.run_number }}
+          body: Write to the linux partition. User m5a, password 1234.
+          files: nura-rootfs.img.xz
+          fail_on_unmatched_files: true
